@@ -9,12 +9,15 @@ function App() {
   const [openModal, setOpenModal] = useState(false);
   const [callUserID, setCallUserID] = useState("");
 
+  // User identity
   const userID = "user" + Math.floor(Math.random() * 1000);
   const userName = "react_" + userID;
 
+  // Zego credentials
   const appID = 1558008502;
   const serverSecret = "e931e7745cfecead6e02e6c2f180a89e";
 
+  // Generate token
   const TOKEN = ZegoUIKitPrebuilt.generateKitTokenForTest(
     appID,
     serverSecret,
@@ -26,9 +29,12 @@ function App() {
   useEffect(() => {
     const zp = ZegoUIKitPrebuilt.create(TOKEN);
     zpRef.current = zp;
+
+    // Add ZIM plugin
     zp.addPlugins({ ZIM });
   }, [TOKEN]);
 
+  // Send call invitation
   function sendInvite() {
     if (!callUserID) return alert("Please enter User ID!");
 
@@ -114,6 +120,7 @@ function App() {
                 >
                   Invite
                 </button>
+
                 <button
                   onClick={() => setOpenModal(false)}
                   className="flex-1 py-2 bg-red-500 rounded-lg text-white hover:bg-red-600"
